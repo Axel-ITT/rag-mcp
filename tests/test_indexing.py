@@ -1,6 +1,6 @@
 from qdrant_client import QdrantClient
 
-from src.rag.config import (
+from rag.config import (
     QDRANT_URL,
     QDRANT_COLLECTION,
 )

@@ -1,4 +1,4 @@
-from rag.indexing.config import CHUNK_SIZE, CHUNK_OVERLAP
+from rag.config import CHUNK_SIZE, CHUNK_OVERLAP
 
 
 def chunk_text(text: str) -> list[str]:

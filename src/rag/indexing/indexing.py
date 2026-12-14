@@ -1,10 +1,10 @@
 from pathlib import Path
 from uuid import uuid5, NAMESPACE_URL
 
-from src.rag.ingestion import load_document
-from src.rag.chunking import chunk_text
-from src.rag.embeddings import embed_documents
-from src.rag.vector_store import (
+from rag.indexing.ingestion import load_document
+from rag.indexing.chunking import chunk_text
+from rag.indexing.embeddings import embed_documents
+from rag.indexing.vector_store import (
     initialize_collection,
     delete_document,
     store_chunks,

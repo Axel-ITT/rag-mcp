@@ -1,6 +1,6 @@
 import ollama
 
-from src.rag.config import (
+from rag.config import (
     OLLAMA_BASE_URL,
     OLLAMA_EMBED_MODEL,
 )
