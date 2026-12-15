@@ -9,13 +9,16 @@ from rag.indexing.vector_store import (
     delete_document,
     store_chunks,
 )
+import logging
+
+logger = logging.getLogger(__name__)
 
 DOCUMENT_DIR = Path("data/documents")
 BATCH_SIZE = 32
 
 
 def index_document(file_path: Path):
-    print(f"\nIndexing: {file_path.name}")
+    logger.info(f"Indexing: {file_path.name}")
 
     # 1. Extract document text
     pages = load_document(file_path)
@@ -36,7 +39,7 @@ def index_document(file_path: Path):
                 "chunk_index": index
             })
 
-    print(f"Chunks created: {len(indexed_chunks)}")
+    logger.info(f"Chunks created: {len(indexed_chunks)}")
 
     # 3. Generate embeddings in batches
     points = []
@@ -75,7 +78,7 @@ def index_document(file_path: Path):
     # 5. Store new vectors
     store_chunks(points)
 
-    print(f"Successfully indexed: {file_path.name}")
+    logger.info(f"Successfully indexed: {file_path.name}")
 
 
 def main():
@@ -90,16 +93,15 @@ def main():
     ]
 
     if not files:
-        print("No documents found.")
+        logger.info("No documents found.")
         return
 
-    print(f"Found {len(files)} documents.")
+    logger.info(f"Found {len(files)} documents.")
 
     for file_path in files:
         index_document(file_path)
 
-    print("\nIndexing completed!")
-
+    logger.info("\nIndexing completed!")
 
 if __name__ == "__main__":
     main()
