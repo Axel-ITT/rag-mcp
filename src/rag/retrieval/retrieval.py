@@ -6,7 +6,7 @@ from rag.config import (
     QDRANT_COLLECTION,
 )
 
-from rag.indexing.embeddings import embed_query
+from rag.embeddings import embed_query
 
 
 client = QdrantClient(url=QDRANT_URL)

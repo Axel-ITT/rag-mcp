@@ -1,25 +1,31 @@
 from rag.retrieval.retrieval import retrieve_documents
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server import MCPServer
 
-# Create MCP server instance
-mcp = FastMCP("rag-knowledge-base")
+from rag.retrieval.chat import ask_question
+
+mcp = MCPServer("RAG Workshop Server")
 
 @mcp.tool()
-def search_knowledge_base(question: str) -> str:
+def ask_rag(question: str) -> dict:
     """
-    Search the internal knowledge base.
+    Answer a question using documents indexed in the RAG system.
+
+    Args:
+        question: The question to answer.
     """
+    return ask_question(question)
 
-    documents = retrieve_documents(
-        question=question,
-        top_k=5,
-    )
+@mcp.tool()
+def add(a: int, b: int) -> int:
+    """Add two numbers."""
+    return a + b
 
-    return generate_answer(
-        question=question,
-        documents=documents,
-    )
+
+@mcp.resource("greeting://{name}")
+def greeting(name: str) -> str:
+    """Greet someone by name."""
+    return f"Hello, {name}!"
 
 if __name__ == "__main__":
     mcp.run()
